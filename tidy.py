@@ -132,7 +132,7 @@ def apply(root: Path, moves: list[tuple[Path, Path]], title: str) -> int:
             try:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 # запись до переноса: если питание пропадёт на середине, шаг всё равно виден
-                f.write(json.dumps({"from": str(source.relative_to(root)), "to": str(target.relative_to(root))}, ensure_ascii=False) + "\n")
+                f.write(json.dumps({"from": source.relative_to(root).as_posix(), "to": target.relative_to(root).as_posix()}, ensure_ascii=False) + "\n")
                 f.flush()
                 shutil.move(source, target)
                 done += 1

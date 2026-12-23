@@ -31,7 +31,7 @@ class Base(unittest.TestCase):
         return code, out.getvalue()
 
     def snapshot(self):
-        return {str(p.relative_to(self.root)): p.read_text(encoding="utf-8") for p in tidy.files_in(self.root)}
+        return {p.relative_to(self.root).as_posix(): p.read_text(encoding="utf-8") for p in tidy.files_in(self.root)}
 
 
 class Duplicates(Base):
